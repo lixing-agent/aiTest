@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *)",
+      "Bash(mysql -u root -proot *)",
+      "Bash(npm install)",
+      "Bash(npm run dev)",
+      "Bash(mvn spring-boot:run)",
+      "Bash(mvn clean *)",
+      "Bash(open *)"
+    ]
+  },
+  "projects": {
+    "/Users/lixing/Documents/AiTest": {
+      "hasTrustDialogAccepted": true
+    }
+  }
+}

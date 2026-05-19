@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aitest.mapper.ProductionAttachmentMapper">
+    <select id="findByOrderId" resultType="com.aitest.entity.ProductionProcessAttachment">
+        SELECT * FROM production_process_attachment WHERE order_id = #{orderId}
+    </select>
+
+    <select id="findByLineId" resultType="com.aitest.entity.ProductionProcessAttachment">
+        SELECT * FROM production_process_attachment WHERE scrap_line_id = #{scrapLineId}
+    </select>
+
+    <select id="countByLineAndType" resultType="int">
+        SELECT COUNT(*) FROM production_process_attachment
+        WHERE scrap_line_id = #{scrapLineId} AND file_type = #{fileType}
+    </select>
+
+    <insert id="insert" parameterType="com.aitest.entity.ProductionProcessAttachment">
+        INSERT INTO production_process_attachment (order_id, scrap_line_id, file_type, file_name, file_path, file_size)
+        VALUES (#{orderId}, #{scrapLineId}, #{fileType}, #{fileName}, #{filePath}, #{fileSize})
+    </insert>
+
+    <delete id="deleteByOrderId">
+        DELETE FROM production_process_attachment WHERE order_id = #{orderId}
+    </delete>
+</mapper>

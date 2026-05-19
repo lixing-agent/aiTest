@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aitest.mapper.ProductionOrderMapper">
+
+    <sql id="whereClause">
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                AND order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <if test="supplierName != null and supplierName != ''">
+                AND supplier_name LIKE CONCAT('%', #{supplierName}, '%')
+            </if>
+            <if test="startTime != null and startTime != ''">
+                AND create_time >= #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                AND create_time &lt;= #{endTime}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findList" resultType="com.aitest.entity.ProductionProcessOrder">
+        SELECT * FROM production_process_order
+        <include refid="whereClause"/>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countList" resultType="int">
+        SELECT COUNT(*) FROM production_process_order
+        <include refid="whereClause"/>
+    </select>
+
+    <select id="findById" resultType="com.aitest.entity.ProductionProcessOrder">
+        SELECT * FROM production_process_order WHERE id = #{id}
+    </select>
+
+    <select id="findByOrderNo" resultType="com.aitest.entity.ProductionProcessOrder">
+        SELECT * FROM production_process_order WHERE order_no = #{orderNo}
+    </select>
+
+    <insert id="insert" parameterType="com.aitest.entity.ProductionProcessOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO production_process_order (order_no, status, supplier_name, supplier_code, remark, creator_type, creator_name)
+        VALUES (#{orderNo}, #{status}, #{supplierName}, #{supplierCode}, #{remark}, #{creatorType}, #{creatorName})
+    </insert>
+
+    <update id="update" parameterType="com.aitest.entity.ProductionProcessOrder">
+        UPDATE production_process_order
+        SET supplier_name = #{supplierName},
+            supplier_code = #{supplierCode},
+            remark = #{remark}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE production_process_order SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="countToday" resultType="int">
+        SELECT COUNT(*) FROM production_process_order WHERE DATE(create_time) = CURDATE()
+    </select>
+</mapper>

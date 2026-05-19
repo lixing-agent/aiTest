@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aitest.mapper.CategoryConfigMapper">
+    <select id="findAll" resultType="com.aitest.entity.CategoryConfig">
+        SELECT * FROM procurement_category_config ORDER BY id
+    </select>
+
+    <select id="findByCode" resultType="com.aitest.entity.CategoryConfig">
+        SELECT * FROM procurement_category_config WHERE category_code = #{categoryCode}
+    </select>
+
+    <insert id="insert" parameterType="com.aitest.entity.CategoryConfig">
+        INSERT INTO procurement_category_config (category_code, category_name, handover_form_required, application_form_required, scrap_record_required, inventory_ledger_required)
+        VALUES (#{categoryCode}, #{categoryName}, #{handoverFormRequired}, #{applicationFormRequired}, #{scrapRecordRequired}, #{inventoryLedgerRequired})
+    </insert>
+
+    <update id="update" parameterType="com.aitest.entity.CategoryConfig">
+        UPDATE procurement_category_config
+        SET category_name = #{categoryName},
+            handover_form_required = #{handoverFormRequired},
+            application_form_required = #{applicationFormRequired},
+            scrap_record_required = #{scrapRecordRequired},
+            inventory_ledger_required = #{inventoryLedgerRequired}
+        WHERE category_code = #{categoryCode}
+    </update>
+</mapper>
